@@ -62,7 +62,7 @@ Illustrative example (not authoritative): `#v2-Fs-min-pop-sel2-Intro:i.VI.III.VI
 
 ## Fit on narrow screens
 
-The fretboard must fit a narrow screen without horizontal scrolling. The method is not yet decided: scaling the SVG, narrower fret spacing, or both. The current code draws a fixed 60 units per fret (`src/ui/fretboardSvg.ts:9`), which at 15 frets is about 972 units wide and needs a change to fit.
+The fretboard must fit a narrow screen without horizontal scrolling. The whole SVG scales down to the available width, and the fret spacing stays the same. There is no minimum size: the board keeps shrinking to fit, so on very narrow phones the dots and strings get small. The current code draws a fixed 60 units per fret (`src/ui/fretboardSvg.ts:9`), about 972 units wide at 15 frets; the scaling, not a change to the spacing, makes it fit.
 
 ## Code that this spec changes
 
@@ -77,9 +77,8 @@ The fretboard must fit a narrow screen without horizontal scrolling. The method 
 
 These do not block the spec, but the implementer should settle them before building:
 
-1. **Narrow-screen fit method.** See above.
-2. **Chords outside the key.** How they are treated beyond the flat prefix is deferred as an edge case.
-3. **Mode token in the URL.** Shown as `min` or `maj` in the example, to be confirmed.
+1. **Chords outside the key.** How they are treated beyond the flat prefix is deferred as an edge case.
+2. **Mode token in the URL.** Shown as `min` or `maj` in the example, to be confirmed.
 
 ## Not in this version
 
