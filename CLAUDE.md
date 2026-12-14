@@ -1,5 +1,7 @@
 # CLAUDE.md
 
+Commands, architecture, and URL format: `docs/development.md`.
+
 ## Agent skills
 
 ### Issue tracker
