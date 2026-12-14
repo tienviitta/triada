@@ -6,3 +6,6 @@ dist
 # Local Netlify folder
 .netlify
 .vscode/
+
+# Local docs and specs
+docs/local
