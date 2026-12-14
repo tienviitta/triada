@@ -1,7 +1,8 @@
 import { displayName } from '../theory/notes';
 import { STANDARD_TUNING, type GuitarString } from '../fretboard/tuning';
 import { fretString, INVERSION_LABELS, type Voicing } from '../fretboard/voicings';
-import type { LabelMode } from './state';
+/** Dots show the chord role (R / 3 / 5) or the note name. */
+export type LabelMode = 'role' | 'note';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 

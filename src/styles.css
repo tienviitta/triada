@@ -9,9 +9,7 @@
   --nut: #3b3833;
   --string: #6f6656;
   --inlay: #d6cab4;
-  --inv-0: #c2410c;
-  --inv-1: #1d4ed8;
-  --inv-2: #15803d;
+  --accent: #1d4ed8;
   --dot-text: #ffffff;
 
   font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -31,9 +29,7 @@
     --nut: #d8d2c6;
     --string: #a89e8c;
     --inlay: #433d36;
-    --inv-0: #fb923c;
-    --inv-1: #60a5fa;
-    --inv-2: #4ade80;
+    --accent: #60a5fa;
     --dot-text: #161514;
   }
 }
@@ -50,12 +46,73 @@ main {
   max-width: 1100px;
   margin: 0 auto;
   padding: 24px 16px 48px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+
+/* Let every section shrink to the screen, so nothing forces sideways scrolling. */
+main > section,
+.part,
+.fretboards,
+.chord-row,
+.chord-board {
+  min-width: 0;
+}
+
+.progression,
+.fretboards,
+.part,
+.chord-board,
+.style {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Visually hidden, still read by screen readers. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
 h1 {
   font-size: 1.4rem;
   font-weight: 650;
-  margin: 20px 0 12px;
+  margin: 0;
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.logo {
+  width: 32px;
+  height: 32px;
+  flex: none;
+}
+
+h2 {
+  font-size: 0.8rem;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 8px;
+}
+
+h3 {
+  font-size: 1rem;
+  margin: 16px 0 8px;
+}
+
+.note {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin: 8px 0;
 }
 
 /* Controls */
@@ -63,6 +120,7 @@ h1 {
   display: flex;
   flex-wrap: wrap;
   gap: 12px 16px;
+  align-items: flex-end;
 }
 
 .control {
@@ -73,7 +131,7 @@ h1 {
   color: var(--muted);
 }
 
-.control select {
+select {
   font: inherit;
   font-size: 0.95rem;
   color: var(--fg);
@@ -81,21 +139,161 @@ h1 {
   border: 1px solid var(--border);
   border-radius: 6px;
   padding: 6px 8px;
-  min-width: 8rem;
+  min-width: 6rem;
 }
 
-/* Fretboard */
-.board {
-  overflow-x: auto;
+button {
+  font: inherit;
+  color: var(--fg);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+
+button[aria-pressed='true'] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+button.icon {
+  padding: 2px 8px;
+  line-height: 1.2;
+}
+
+/* Style chips */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chip {
+  border-radius: 999px;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+}
+
+/* Progression */
+.progression {
+  display: grid;
+  gap: 12px;
+}
+
+.part {
   background: var(--panel);
   border: 1px solid var(--border);
   border-radius: 10px;
-  padding: 12px 8px;
+  padding: 10px 12px;
+  display: grid;
+  gap: 8px;
 }
 
+.part-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.part-label {
+  font-weight: 600;
+}
+
+.chord-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.chord-box {
+  display: grid;
+  gap: 2px;
+  justify-items: center;
+  align-content: center;
+  min-width: 96px;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+}
+.numeral {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.chord-name {
+  font-weight: 650;
+}
+
+.add-chord {
+  min-width: 10rem;
+}
+
+.add-part {
+  justify-self: start;
+}
+
+/* Fretboard panel */
+.panel {
+  display: grid;
+  gap: 8px;
+}
+
+.panel-head {
+  margin-bottom: 4px;
+}
+
+.part-title {
+  font-size: 0.95rem;
+  margin: 0;
+  color: var(--fg);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.chord-title {
+  font-size: 0.9rem;
+  margin: 0 0 4px;
+}
+
+/* Parts flow into two columns; each part stays whole in one column. */
+.part-list {
+  column-count: 2;
+  column-gap: 16px;
+}
+.fretboards .part {
+  break-inside: avoid;
+  display: block;
+  margin: 0 0 16px;
+}
+@media (max-width: 760px) {
+  .part-list {
+    column-count: 1;
+  }
+}
+
+/* Boards within a part stack in one column, so each one stays large enough to play from. */
+.boards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+figure.board {
+  margin: 0;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 6px 6px 4px;
+  min-width: 0;
+}
+
+/* The neck scales to the width of its box; it never scrolls sideways. */
 .fretboard {
   display: block;
-  max-width: none;
+  width: 100%;
+  height: auto;
 }
 
 .wood {
@@ -121,19 +319,12 @@ h1 {
   text-anchor: middle;
 }
 
+/* One neutral colour for every shape: colour marks no role or inversion. */
 .voicing {
+  --c: var(--fg);
   cursor: default;
   outline: none;
   transition: opacity 120ms;
-}
-.voicing.inv-0 {
-  --c: var(--inv-0);
-}
-.voicing.inv-1 {
-  --c: var(--inv-1);
-}
-.voicing.inv-2 {
-  --c: var(--inv-2);
 }
 
 .outline {
@@ -149,7 +340,7 @@ h1 {
   fill: var(--c);
 }
 .dot.role-root circle {
-  stroke: var(--fg);
+  stroke: var(--bg);
   stroke-width: 2.5;
 }
 .dot text {
@@ -172,36 +363,6 @@ h1 {
 
 .readout {
   min-height: 1.4em;
-  margin: 10px 2px;
+  margin: 6px 2px;
   color: var(--muted);
-}
-
-/* Legend */
-.legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 20px;
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  font-size: 0.9rem;
-}
-.legend li {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.swatch {
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-}
-.swatch.inv-0 {
-  background: var(--inv-0);
-}
-.swatch.inv-1 {
-  background: var(--inv-1);
-}
-.swatch.inv-2 {
-  background: var(--inv-2);
 }

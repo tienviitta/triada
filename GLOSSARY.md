@@ -1,16 +1,12 @@
 # Triada
 
-An interactive fretboard explorer for guitar chord progressions and triads. This glossary covers the vocabulary of the one-page flow (key, style, parts, fretboard).
+An interactive fretboard explorer for guitar chord progressions and triads. This glossary covers the vocabulary of the one-page flow (key, parts, fretboards).
 
 ## Language
 
 **Part**:
 A labelled section of a song that holds an ordered row of chords. Its label is one of Intro, Verse, Pre-Chorus, Chorus, Bridge, Solo or Outro; several parts may share a label, and they are not numbered.
 _Avoid_: Section, block
-
-**Selected part**:
-The one part the fretboard panel is showing. The player chooses it by its label.
-_Avoid_: Active part, current part
 
 **Fret span**:
 The range of frets the fretboard shows. It always starts at fret 0 and the player sets its end, from 1 to 15, defaulting to 15.
@@ -31,3 +27,7 @@ _Avoid_: Base chord, simplified chord
 **Inversion**:
 Which chord tone sits lowest: the root (root position), the third (1st inversion), or the fifth (2nd inversion). The flow shows all three for each chord.
 _Avoid_: Voicing, shape
+
+**Chord label**:
+The short name shown on a chord box or board heading: the root, with `m` for minor (`C`, `Am`), and `dim` or `aug` for those qualities (`B dim`).
+_Avoid_: Chord name, full chord name

@@ -1,5 +1,7 @@
 # Research: what assumes a 15-fret limit
 
+> **Historical.** Written for the earlier triad view. The files it cites as `src/ui/state.ts` and `src/ui/controls.ts` have since been removed; the flow's state now lives in `src/flow/flowState.ts`. The fret-limit findings still apply to `src/fretboard/` and `src/ui/fretboardSvg.ts`.
+
 Issue: tienviitta/triada#8
 
 ## Question
