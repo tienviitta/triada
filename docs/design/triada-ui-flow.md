@@ -69,7 +69,7 @@ The fretboard must fit a narrow screen without horizontal scrolling. The whole S
 - `src/fretboard/tuning.ts:35` keeps the 15-fret default. The span needs its own value, from the state, not this default alone (research: `docs/design/research-fret-limit.md`).
 - `src/fretboard/voicings.ts:57-59` starts at fret 0 and needs no change for a span that starts there.
 - `src/ui/state.ts` needs the flow fields and the `v2` format. The current triad fields stay only for the triad view.
-- `src/ui/controls.ts` needs the flow controls: key, style, parts, span, string sets.
+- `src/ui/controls.ts` needs the flow controls: key, style, parts, span, string set.
 - Tests in `src/ui/fretboardSvg.test.ts` and `src/fretboard/voicings.test.ts` pin 15 and need updating for the new state.
 - `README.md:3` says "up to the 15th fret", which remains true.
 
