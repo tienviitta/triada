@@ -27,3 +27,7 @@ _Avoid_: Degree, scale degree label
 **Triad core**:
 The root, third and fifth of a chord in its base triad quality (major, minor, diminished or augmented). It is what the fretboard draws for a chord; extensions such as 7ths are dropped.
 _Avoid_: Base chord, simplified chord
+
+**Inversion**:
+Which chord tone sits lowest: the root (root position), the third (1st inversion), or the fifth (2nd inversion). The flow shows all three for each chord.
+_Avoid_: Voicing, shape

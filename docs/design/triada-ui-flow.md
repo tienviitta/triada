@@ -20,10 +20,11 @@ Each step narrows the next. Steps 1 to 3 are needed before step 4 shows anything
    - Remove a chord with its **−**.
    - Selecting a row chooses it as the selected part. The selected part is identified by its position in the song, counting from 1.
    - Automatic chord generation from a style is out of scope.
-4. **Fretboard.** For the selected part, the panel shows one fretboard per chord.
+4. **Fretboard.** For the selected part, the panel shows one group per chord. Each group has a board for every inversion of that chord's triad on the chosen string set, within the chosen fret span.
    - **Fret span.** It always starts at fret 0. The player sets its end from 1 to 15. Default: 15. One setting, shared by all parts.
    - **String set.** One of the four adjacent sets (6-5-4, 5-4-3, 4-3-2, 3-2-1). One global setting, shared by all parts, like the fret span. Default: 3-2-1, as in the current code (`src/ui/state.ts`). Per-part string sets are future work.
-   - Each fretboard marks the triad core of its chord on the chosen string set, with the root, third and fifth labelled by role.
+   - Each board marks the triad core of its chord on the chosen string set, with the root, third and fifth labelled by role. The three inversions of a chord are shown side by side, each labelled with its inversion: root position, 1st inversion, 2nd inversion. Their order follows the handbook's layout (root position first).
+   - Each board is headed by the chord name and its inversion. Colour marks no role; the role labels (R, 3, 5) carry that information.
 
 ## Chord rules
 
