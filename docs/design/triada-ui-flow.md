@@ -22,7 +22,7 @@ Each step narrows the next. Steps 1 to 3 are needed before step 4 shows anything
    - Automatic chord generation from a style is out of scope.
 4. **Fretboard.** For the selected part, the panel shows one fretboard per chord.
    - **Fret span.** It always starts at fret 0. The player sets its end from 1 to 15. Default: 15. One setting, shared by all parts.
-   - **String sets.** One or more of the four adjacent sets (6-5-4, 5-4-3, 4-3-2, 3-2-1). Add more with the **+**. Default: 3-2-1, as in the current code (`src/ui/state.ts`). Scope and URL position are open (see below).
+   - **String sets.** One or more of the four adjacent sets (6-5-4, 5-4-3, 4-3-2, 3-2-1). Add more with the **+**. One global setting, shared by all parts, like the fret span. Default: 3-2-1, as in the current code (`src/ui/state.ts`).
    - Each fretboard marks the triad core of its chord on the chosen string sets, with the root, third and fifth labelled by role.
 
 ## Chord rules
@@ -52,6 +52,7 @@ Rules:
 - The format is readable, in the style of today's hash. No compression.
 - A field at its default value is left out and restored on load.
 - The key is written as root plus mode. A sharp is written `s`, as today.
+- The fret span and string sets are written as `span` and `str` fields. The string sets are written in fixed order, separated by dots. Example: `str321.432`. The default (3-2-1 alone) is left out.
 - The selected part is written by position, counting from 1.
 - Chords are written as numerals.
 - Parts are written as `Label:` followed by the numerals separated by dots. Parts are separated by underscores.
@@ -76,10 +77,9 @@ The fretboard must fit a narrow screen without horizontal scrolling. The method 
 
 These do not block the spec, but the implementer should settle them before building:
 
-1. **String-set scope.** The draft puts string sets on the selected part, but the fret span is global. Whether string sets are also global, or per part, is not decided, and neither is where they appear in the URL.
-2. **Narrow-screen fit method.** See above.
-3. **Chords outside the key.** How they are treated beyond the flat prefix is deferred as an edge case.
-4. **Mode token in the URL.** Shown as `min` or `maj` in the example, to be confirmed.
+1. **Narrow-screen fit method.** See above.
+2. **Chords outside the key.** How they are treated beyond the flat prefix is deferred as an edge case.
+3. **Mode token in the URL.** Shown as `min` or `maj` in the example, to be confirmed.
 
 ## Not in this version
 
