@@ -37,7 +37,7 @@ Each step narrows the next. Steps 1 to 3 are needed before step 4 shows anything
 
 - Numerals are relative to the selected key.
 - Quality is marked in the numeral: uppercase for major (I, IV, V), lowercase for minor (ii, iii, vi), a degree sign for diminished (vii°), a plus for augmented (III+).
-- A chord from outside the key shows a flat prefix (♭VII) when the player has chosen it. How such chords are treated beyond the prefix is deferred.
+- A chord from outside the key shows a flat prefix (♭VII) when the player has chosen it. Otherwise it follows the same rules as any other chord: its triad core, all inversions, and the same numeral style.
 
 ## Part labels
 
@@ -51,15 +51,15 @@ Rules:
 
 - The hash starts with a version marker, `v2`.
 - The format is readable, in the style of today's hash. No compression.
-- A field at its default value is left out and restored on load.
-- The key is written as root plus mode. A sharp is written `s`, as today.
+- A field at its default value is left out and restored on load. The key's mode is never left out.
+- The key is written as root plus mode, with the mode as `maj` or `min`. A sharp is written `s`, as today.
 - The fret span and string set are written as `span` and `str` fields. Example: `str432`. The default (3-2-1) is left out.
 - The selected part is written by position, counting from 1.
 - Chords are written as numerals.
 - Parts are written as `Label:` followed by the numerals separated by dots. Parts are separated by underscores.
 - The triad-view label-mode and inversion controls are not part of the flow's URL.
 
-Illustrative example (not authoritative): `#v2-Fs-min-pop-sel2-Intro:i.VI.III.VII_Verse:i.VI.III.VII`. Here `span15` is the default, so it is left out. Where a value is not spelled out above, the rules govern, not the example. The example's mode token (`min`) is an assumption that follows the existing quality ids; confirm it in the implementation.
+Illustrative example (not authoritative): `#v2-Fs-min-pop-sel2-Intro:i.VI.III.VII_Verse:i.VI.III.VII`. Here `span15` is the default, so it is left out. Where a value is not spelled out above, the rules govern, not the example.
 
 ## Fit on narrow screens
 
@@ -76,10 +76,7 @@ The fretboard must fit a narrow screen without horizontal scrolling. The whole S
 
 ## Open items
 
-These do not block the spec, but the implementer should settle them before building:
-
-1. **Chords outside the key.** How they are treated beyond the flat prefix is deferred as an edge case.
-2. **Mode token in the URL.** Shown as `min` or `maj` in the example, to be confirmed.
+None. Every decision in this spec is settled.
 
 ## Not in this version
 
