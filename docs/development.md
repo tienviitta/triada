@@ -4,6 +4,17 @@ Notes for working on the code: commands, architecture and conventions. The user-
 
 Triada - Triad Explorer is a static, framework-free TypeScript + Vite site. For a progression built from a key's diatonic chords, it draws every close-voiced triad shape of each chord on one string set, up to the 15th fret. There are no runtime dependencies. Use Node.js 24, the version Netlify builds with.
 
+### Feature workflow
+
+Feature work follows this chain, every time:
+
+grill-with-docs → to-spec → to-tickets → implement → code-review → retro
+
+- **retro** always runs after a build, even a smooth one. It reviews how the chain went and proposes environment improvements (checks, pointers, standards).
+- **code-review** is the reviewer agent that retro most often tunes.
+
+Use the `mattpocock-skills` plugin skills for each step. `ask-matt` routes when unsure which skill applies.
+
 ### Commands
 
 ```sh

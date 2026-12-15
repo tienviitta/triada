@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Commands, architecture, and URL format: `docs/development.md`.
+Commands, architecture, URL format, and the feature workflow: `docs/development.md`.
 
 ## Agent skills
 
